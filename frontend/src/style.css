@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  /* -- Palette : "ardoise académique" -- */
+  --color-ink: #1B2A4A;
+  --color-ink-soft: #2E4165;
+  --color-navy: #14213D;
+  --color-navy-light: #1E3157;
+  --color-paper: #F8F9FB;
+  --color-paper-line: #DCE2EC;
+  --color-slate: #5B6B82;
+  --color-slate-light: #8A96AA;
+  --color-accent: #2F8F7A;
+  --color-accent-soft: #E4F2EE;
+  --color-amber: #C97A2B;
+  --color-amber-soft: #FBEEDF;
+  --color-danger: #C1443C;
+  --color-danger-soft: #FBEAE8;
+
+  --font-display: "Fraunces", "Iowan Old Style", "Georgia", serif;
+  --font-body: "Inter", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
+}
+
+html, body, #app {
+  height: 100%;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display { font-family: var(--font-display); }
+.font-mono { font-family: var(--font-mono); }
+
+/* Lignes de "papier réglé" pour évoquer un cahier de textes */
+.ruled-bg {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 47px,
+    var(--color-paper-line) 47px,
+    var(--color-paper-line) 48px
+  );
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--color-slate-light); border-radius: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Focus visible net et cohérent partout */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
